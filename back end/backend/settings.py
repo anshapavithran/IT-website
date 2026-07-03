@@ -21,8 +21,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-gqok)g&)52*#71&wf$k^dut5x4)85tdr7v+&%i_z5*c+rje^+b'
-
+# SECRET_KEY = 'django-insecure-gqok)g&)52*#71&wf$k^dut5x4)85tdr7v+&%i_z5*c+rje^+b'
+SECRET_KEY = os.environ.get(
+    "SECRET_KEY",
+    "django-insecure-gqok)g&)52*#71&wf$k^dut5x4)85tdr7v+&%i_z5*c+rje^+b"
+)
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get("DEBUG", "False") == "True"
 
@@ -111,9 +114,16 @@ WSGI_APPLICATION = 'backend.wsgi.application'
 #         'PORT':'3306'
 #     }
 # }
+# DATABASES = {
+#     "default": dj_database_url.config(
+#         default=os.environ.get("DATABASE_URL")
+#     )
+# }
 DATABASES = {
     "default": dj_database_url.config(
-        default=os.environ.get("DATABASE_URL")
+        default=os.environ.get("DATABASE_URL"),
+        conn_max_age=600,
+        ssl_require=True,
     )
 }
 CORS_ALLOW_ALL_ORIGINS = True
